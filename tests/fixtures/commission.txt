@@ -1,0 +1,13 @@
+Factură
+
+Numărul facturii: UBERDEF-FEDFJBAI-01-2026-0000052
+Data facturii: 15.12.2026
+Perioada de facturare: 07.12.2026 - 13.12.2026
+
+13.12.2026      Taxă pentru serviciile Uber pe   1             -                  -           285,58 RON
+                                                               Suma netă totală               285,58 RON
+                                                               Suma totală de plată           285,58 RON
+
+Taxare Inversă TVA
+
+Uber B.V. / Burgerweeshuispad 301, 1076 HR Amsterdam / VAT: NL852071589B01 / COC #: 56317441
