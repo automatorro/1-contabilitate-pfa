@@ -42,6 +42,8 @@ describe("factură comision Uber B.V.", () => {
 describe("situație săptămânală", () => {
   it("citește sumarul", () => {
     expect(parseWeeklySummary(fx("weekly.txt"))).toEqual({
+      periodStart: "2026-10-26",
+      periodEnd: "2026-11-02",
       openingBani: 52924,
       earningsBani: 61098,
       cashCollectedBani: 19878,

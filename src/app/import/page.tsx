@@ -7,14 +7,32 @@ const lei = (b: number) => (b / 100).toLocaleString("ro-RO", { minimumFractionDi
 export default function ImportPage() {
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [results, setResults] = useState<{ file: string; status: string; detalii: string }[]>([]);
+  const [error, setError] = useState("");
 
   async function onFiles(files: FileList | null) {
     if (!files?.length) return;
     setBusy(true);
+    setResults([]);
+    setError("");
+    setFiles(Array.from(files));
     const fd = new FormData();
     Array.from(files).forEach((f) => fd.append("files", f));
     const res = await fetch("/api/import", { method: "POST", body: fd });
     setItems((await res.json()).items ?? []);
+    setBusy(false);
+  }
+
+  async function confirm() {
+    setBusy(true);
+    setError("");
+    const fd = new FormData();
+    files.forEach((f) => fd.append("files", f));
+    const res = await fetch("/api/import/confirm", { method: "POST", body: fd });
+    const body = await res.json();
+    if (!res.ok) setError(body.error ?? "Eroare la salvare");
+    else setResults(body.results);
     setBusy(false);
   }
 
@@ -44,7 +62,20 @@ export default function ImportPage() {
           </li>
         ))}
       </ul>
-      <p><em>Previzualizare: încă nu se scrie nimic în baza de date.</em></p>
+      {items.some((i) => i.kind !== "unknown") && results.length === 0 && (
+        <button disabled={busy} onClick={confirm}>Confirmă și salvează</button>
+      )}
+      {error && <p style={{ color: "crimson" }}>{error}</p>}
+      {results.length > 0 && (
+        <>
+          <h2>Rezultat</h2>
+          <ul>
+            {results.map((r, i) => (
+              <li key={i}><strong>{r.file}</strong>: {r.status.replace("_", " ")} — {r.detalii}</li>
+            ))}
+          </ul>
+        </>
+      )}
     </main>
   );
 }
